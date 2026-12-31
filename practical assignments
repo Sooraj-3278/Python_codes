@@ -1,0 +1,295 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyOt9bZttf3DDYNIqRAu2HNi",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/Sooraj-3278/Python_codes/blob/main/practical%20assignments\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Iyi3LbTbfzTz",
+        "outputId": "9323e0ea-3446-48b0-f667-02e3af7ab8dd"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Random Numbers:\n",
+            "[72 67 88 24 51 75  2 73 88 82 48 33 56 41 83 49 76 72  6  4]\n",
+            "Five Largest Numbers:\n",
+            "[88 88 83 82 76]\n"
+          ]
+        }
+      ],
+      "source": [
+        "import numpy as np\n",
+        "numbers=np.random.randint(1,101,20)\n",
+        "print(\"Random Numbers:\")\n",
+        "print(numbers)\n",
+        "largest=np.sort(numbers)[-5:][::-1]\n",
+        "print(\"Five Largest Numbers:\")\n",
+        "print(largest)"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import numpy as np\n",
+        "matrix = np.array([\n",
+        "    [9, 3, 7],\n",
+        "    [6, 1, 8],\n",
+        "    [4, 5, 2]\n",
+        "])\n",
+        "\n",
+        "print(\"Original Matrix:\")\n",
+        "print(matrix)\n",
+        "row_sort = np.sort(matrix, axis=1)\n",
+        "\n",
+        "print(\"Row-wise Sorted Matrix:\")\n",
+        "print(row_sort)\n",
+        "column_sort = np.sort(matrix, axis=0)\n",
+        "\n",
+        "print(\"Column-wise Sorted Matrix:\")\n",
+        "print(column_sort)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "njxw2kQtg6ld",
+        "outputId": "cc68b356-8c06-45a7-a68b-2d4a2cf990c0"
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Original Matrix:\n",
+            "[[9 3 7]\n",
+            " [6 1 8]\n",
+            " [4 5 2]]\n",
+            "Row-wise Sorted Matrix:\n",
+            "[[3 7 9]\n",
+            " [1 6 8]\n",
+            " [2 4 5]]\n",
+            "Column-wise Sorted Matrix:\n",
+            "[[4 1 2]\n",
+            " [6 3 7]\n",
+            " [9 5 8]]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import numpy as np\n",
+        "A = np.array([\n",
+        "    [1, 2],\n",
+        "    [3, 4],\n",
+        "    [5, 6]\n",
+        "])\n",
+        "\n",
+        "B = np.array([\n",
+        "    [7, 8],\n",
+        "    [9, 10],\n",
+        "    [11, 12]\n",
+        "])\n",
+        "\n",
+        "print(\"Matrix A:\")\n",
+        "print(A)\n",
+        "\n",
+        "print(\"Matrix B:\")\n",
+        "print(B)\n",
+        "\n",
+        "horizontal = np.concatenate((A, B), axis=1)\n",
+        "\n",
+        "print(\"Horizontal Concatenation:\")\n",
+        "print(horizontal)\n",
+        "vertical = np.concatenate((A, B), axis=0)\n",
+        "\n",
+        "print(\"Vertical Concatenation:\")\n",
+        "print(vertical)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "ygcvLLpZhaTb",
+        "outputId": "eac5a97c-72c0-4784-8a8d-cd9ae5be4a45"
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Matrix A:\n",
+            "[[1 2]\n",
+            " [3 4]\n",
+            " [5 6]]\n",
+            "Matrix B:\n",
+            "[[ 7  8]\n",
+            " [ 9 10]\n",
+            " [11 12]]\n",
+            "Horizontal Concatenation:\n",
+            "[[ 1  2  7  8]\n",
+            " [ 3  4  9 10]\n",
+            " [ 5  6 11 12]]\n",
+            "Vertical Concatenation:\n",
+            "[[ 1  2]\n",
+            " [ 3  4]\n",
+            " [ 5  6]\n",
+            " [ 7  8]\n",
+            " [ 9 10]\n",
+            " [11 12]]\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import numpy as np\n",
+        "\n",
+        "names = np.array([\n",
+        "    \"Arun\",\n",
+        "    \"Rahul\",\n",
+        "    \"Anu\",\n",
+        "    \"Vijay\",\n",
+        "    \"Akhil\"\n",
+        "])\n",
+        "\n",
+        "salary = np.array([25000, 40000, 30000, 50000, 35000])\n",
+        "\n",
+        "print(\"Employee Names:\")\n",
+        "print(names)\n",
+        "\n",
+        "print(\"Salaries:\")\n",
+        "print(salary)\n",
+        "\n",
+        "index = np.argsort(salary)[::-1]\n",
+        "\n",
+        "print(\"Employees Ranked by Salary:\")\n",
+        "\n",
+        "for i in index:\n",
+        "    print(names[i], \"-\", salary[i])"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "NaNPL_TFheti",
+        "outputId": "1ce15983-2d01-48b8-a8d8-5e4814fb9e42"
+      },
+      "execution_count": 7,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Employee Names:\n",
+            "['Arun' 'Rahul' 'Anu' 'Vijay' 'Akhil']\n",
+            "Salaries:\n",
+            "[25000 40000 30000 50000 35000]\n",
+            "Employees Ranked by Salary:\n",
+            "Vijay - 50000\n",
+            "Rahul - 40000\n",
+            "Akhil - 35000\n",
+            "Anu - 30000\n",
+            "Arun - 25000\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import numpy as np\n",
+        "\n",
+        "branch1 = np.array([12000, 15000, 18000, 14000, 20000])\n",
+        "\n",
+        "branch2 = np.array([16000, 13000, 22000, 17000, 19000])\n",
+        "\n",
+        "print(\"Branch 1 Sales:\")\n",
+        "print(branch1)\n",
+        "\n",
+        "print(\"Branch 2 Sales:\")\n",
+        "print(branch2)\n",
+        "\n",
+        "sales = np.concatenate((branch1, branch2))\n",
+        "\n",
+        "print(\"Combined Sales:\")\n",
+        "print(sales)\n",
+        "\n",
+        "sorted_sales = np.sort(sales)\n",
+        "\n",
+        "print(\"Sorted Sales:\")\n",
+        "print(sorted_sales)\n",
+        "\n",
+        "maximum = np.max(sales)\n",
+        "minimum = np.min(sales)\n",
+        "average = np.mean(sales)\n",
+        "\n",
+        "print(\"Maximum Sales:\", maximum)\n",
+        "print(\"Minimum Sales:\", minimum)\n",
+        "print(\"Average Sales:\", average)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "bYb_yKT8hkfr",
+        "outputId": "099d6078-06cf-4685-9f99-c38075ce9218"
+      },
+      "execution_count": 6,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Branch 1 Sales:\n",
+            "[12000 15000 18000 14000 20000]\n",
+            "Branch 2 Sales:\n",
+            "[16000 13000 22000 17000 19000]\n",
+            "Combined Sales:\n",
+            "[12000 15000 18000 14000 20000 16000 13000 22000 17000 19000]\n",
+            "Sorted Sales:\n",
+            "[12000 13000 14000 15000 16000 17000 18000 19000 20000 22000]\n",
+            "Maximum Sales: 22000\n",
+            "Minimum Sales: 12000\n",
+            "Average Sales: 16600.0\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
